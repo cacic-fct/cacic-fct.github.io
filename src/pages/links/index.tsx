@@ -5,6 +5,7 @@ import LinkList from '@site/src/components/links/linkList';
 
 import { CardList } from '@site/src/components/links/linkList';
 import { Container } from '@mui/material';
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import MuiThemeClientProvider from '@site/src/theme/MuiThemeProvider';
 
 /* Para adicionar um item à árvore de links, edite as variáveis linkList e cardList que estão fora do comentário.
@@ -13,7 +14,7 @@ import MuiThemeClientProvider from '@site/src/theme/MuiThemeProvider';
  * Descrição dos campos:
  ** linkList: Lista de links {
  **   title: Título do item,
- **   icon: Ícone MUI,
+ **   icon: Componente de ícone MUI,
  **   url: URL do item,
  **   content: Descrição do item ou null
  ** }
@@ -31,7 +32,7 @@ import MuiThemeClientProvider from '@site/src/theme/MuiThemeProvider';
  const linkList1 = [
    {
      title: 'Plenária do MUP – Inscrições',
-     icon: 'document-text',
+     icon: <DescriptionIcon />,
      url: 'https://forms.gle/kd6AKGDaKRnphDYW8',
      content:
        '22/01 e 23/01 – Ciência e Tecnologia no Brasil: Para onde vai o que produzimos? E para onde deve ir?',
@@ -41,7 +42,7 @@ import MuiThemeClientProvider from '@site/src/theme/MuiThemeProvider';
  const linkList2 = [
    {
      title: 'Site do CACiC',
-     icon: 'school',
+     icon: <SchoolIcon />,
      url: 'https://cacic.com.br',
      content: null,
    },
@@ -67,7 +68,19 @@ import MuiThemeClientProvider from '@site/src/theme/MuiThemeProvider';
  ];
 */
 
-const cardList: CardList[] = [];
+const cardList: CardList[] = [
+  {
+    title: 'Eventos',
+    content: [
+      {
+        title: 'Baixe seus certificados',
+        icon: <WorkspacePremiumIcon />,
+        url: 'https://eventos.cacic.com.br',
+        content: null,
+      },
+    ],
+  },
+];
 
 export default function LinkTree(): JSX.Element {
   return (

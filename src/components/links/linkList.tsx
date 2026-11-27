@@ -7,10 +7,10 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Icon,
   Container,
   CardContent,
 } from '@mui/material';
+import type { ReactNode } from 'react';
 
 export default function LinkList({ cardList }: { cardList: CardList[] }) {
   let content: JSX.Element[] | JSX.Element = [];
@@ -36,9 +36,7 @@ export default function LinkList({ cardList }: { cardList: CardList[] }) {
               {card.content.map((item: ListType) => (
                 <ListItem disablePadding key={item.title}>
                   <ListItemButton href={item.url}>
-                    <ListItemIcon>
-                      <Icon>{item.icon}</Icon>
-                    </ListItemIcon>
+                    <ListItemIcon>{item.icon}</ListItemIcon>
                     <ListItemText primary={item.title} />
                   </ListItemButton>
                 </ListItem>
@@ -61,13 +59,13 @@ export default function LinkList({ cardList }: { cardList: CardList[] }) {
  * Interface representing a link item with associated metadata
  * @interface ListType
  * @property {string} title - The title or name of the link
- * @property {string} icon - The MUI icon identifier
+ * @property {ReactNode} icon - The MUI icon to display
  * @property {string} url - The URL or destination path of the link
  * @property {string | null} content - Optional content description associated with the link
  */
 export interface ListType {
   title: string;
-  icon: string;
+  icon: ReactNode;
   url: string;
   content: string | null;
 }
